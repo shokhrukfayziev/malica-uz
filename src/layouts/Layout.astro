@@ -1,0 +1,98 @@
+---
+import '../styles/global.css';
+import { t, type Lang, languages, getLangFromUrl } from '../i18n/translations';
+
+interface Props {
+  lang?: Lang;
+  title?: string;
+  description?: string;
+}
+
+const { lang = getLangFromUrl(Astro.url), title, description } = Astro.props;
+
+const pageTitle = title ?? 'Malica Restaurant';
+const pageDesc = description ?? t(lang, 'hero.subtitle');
+
+const navLinks = [
+  { key: 'nav.menu' as const, href: '#menu' },
+  { key: 'nav.about' as const, href: '#about' },
+  { key: 'nav.events' as const, href: '#events' },
+  { key: 'nav.gallery' as const, href: '#gallery' },
+  { key: 'nav.contact' as const, href: '#contact' },
+];
+
+const langPaths: Record<Lang, string> = {
+  ru: '/',
+  en: '/en',
+  uz: '/uz',
+};
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={pageDesc} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+    <title>{pageTitle} — Malica</title>
+  </head>
+  <body class="bg-stone-950 text-stone-100 font-sans antialiased">
+
+    <!-- Header -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-stone-950/90 backdrop-blur-sm border-b border-stone-800/50">
+      <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+        <!-- Logo -->
+        <a href={langPaths[lang]} class="font-serif text-2xl tracking-widest text-amber-400 hover:text-amber-300 transition-colors">
+          MALICA
+        </a>
+
+        <!-- Nav -->
+        <nav class="hidden md:flex items-center gap-8">
+          {navLinks.map(link => (
+            <a href={link.href} class="text-sm tracking-wider text-stone-400 hover:text-amber-400 transition-colors uppercase">
+              {t(lang, link.key)}
+            </a>
+          ))}
+        </nav>
+
+        <!-- Right side -->
+        <div class="flex items-center gap-4">
+          <!-- Language switcher -->
+          <div class="flex items-center gap-2 text-xs text-stone-500">
+            {(Object.keys(languages) as Lang[]).map((l) => (
+              <a
+                href={langPaths[l]}
+                class={`uppercase tracking-wider hover:text-amber-400 transition-colors ${l === lang ? 'text-amber-400' : 'text-stone-500'}`}
+              >
+                {l}
+              </a>
+            ))}
+          </div>
+
+          <!-- Book button -->
+          <a href="#contact" class="hidden md:inline-flex items-center px-4 py-2 border border-amber-500/60 text-amber-400 text-xs tracking-widest uppercase hover:bg-amber-500/10 transition-colors">
+            {t(lang, 'nav.book')}
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <slot />
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-stone-900 border-t border-stone-800 py-12">
+      <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-4 text-stone-500 text-sm">
+        <span class="font-serif text-xl text-amber-400/70 tracking-widest">MALICA</span>
+        <span>© {new Date().getFullYear()} Malica. {t(lang, 'footer.rights')}.</span>
+        <a href="mailto:info@malica.uz" class="hover:text-amber-400 transition-colors">info@malica.uz</a>
+      </div>
+    </footer>
+
+  </body>
+</html>
