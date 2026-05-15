@@ -1,1 +1,22 @@
 @import "tailwindcss";
+
+@theme {
+  --color-brand-red: #771111;
+  --color-brand-red-light: #9a1515;
+  --color-brand-cream: #ECF2E0;
+  --color-brand-cream-dark: #d4dcc8;
+  --color-brand-dark: #231828;
+  --color-brand-dark-light: #2e2035;
+
+  --font-display: 'Bebas Neue', sans-serif;
+  --font-body: 'Space Grotesk', sans-serif;
+  --font-serif: 'Cormorant Garamond', serif;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-body);
+  background-color: #231828;
+  color: #ECF2E0;
+}

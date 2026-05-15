@@ -9,7 +9,6 @@ interface Props {
 }
 
 const { lang = getLangFromUrl(Astro.url), title, description } = Astro.props;
-
 const pageTitle = title ?? 'Malica Restaurant';
 const pageDesc = description ?? t(lang, 'hero.subtitle');
 
@@ -21,11 +20,7 @@ const navLinks = [
   { key: 'nav.contact' as const, href: '#contact' },
 ];
 
-const langPaths: Record<Lang, string> = {
-  ru: '/',
-  en: '/en',
-  uz: '/uz',
-};
+const langPaths: Record<Lang, string> = { ru: '/', en: '/en', uz: '/uz' };
 ---
 
 <!doctype html>
@@ -37,44 +32,45 @@ const langPaths: Record<Lang, string> = {
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Space+Grotesk:wght@300;400;500&display=swap" rel="stylesheet" />
     <title>{pageTitle} — Malica</title>
   </head>
-  <body class="bg-stone-950 text-stone-100 font-sans antialiased">
+  <body style="background:#231828; color:#ECF2E0;">
 
     <!-- Header -->
-    <header class="fixed top-0 left-0 right-0 z-50 bg-stone-950/90 backdrop-blur-sm border-b border-stone-800/50">
+    <header class="fixed top-0 left-0 right-0 z-50" style="background:rgba(35,24,40,0.95); backdrop-filter:blur(8px); border-bottom:1px solid rgba(119,17,17,0.3);">
       <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+
         <!-- Logo -->
-        <a href={langPaths[lang]} class="font-serif text-2xl tracking-widest text-amber-400 hover:text-amber-300 transition-colors">
+        <a href={langPaths[lang]} style="font-family:'Bebas Neue',sans-serif; font-size:1.75rem; letter-spacing:0.15em; color:#ECF2E0; text-decoration:none;">
           MALICA
         </a>
 
-        <!-- Nav -->
+        <!-- Nav desktop -->
         <nav class="hidden md:flex items-center gap-8">
           {navLinks.map(link => (
-            <a href={link.href} class="text-sm tracking-wider text-stone-400 hover:text-amber-400 transition-colors uppercase">
+            <a href={link.href} style="font-size:0.75rem; letter-spacing:0.15em; text-transform:uppercase; color:rgba(236,242,224,0.6); text-decoration:none; transition:color 0.2s;" onmouseover="this.style.color='#ECF2E0'" onmouseout="this.style.color='rgba(236,242,224,0.6)'">
               {t(lang, link.key)}
             </a>
           ))}
         </nav>
 
-        <!-- Right side -->
-        <div class="flex items-center gap-4">
-          <!-- Language switcher -->
-          <div class="flex items-center gap-2 text-xs text-stone-500">
+        <!-- Right -->
+        <div class="flex items-center gap-5">
+          <!-- Lang switcher -->
+          <div class="hidden sm:flex items-center gap-3">
             {(Object.keys(languages) as Lang[]).map((l) => (
-              <a
-                href={langPaths[l]}
-                class={`uppercase tracking-wider hover:text-amber-400 transition-colors ${l === lang ? 'text-amber-400' : 'text-stone-500'}`}
-              >
+              <a href={langPaths[l]} style={`font-size:0.7rem; letter-spacing:0.1em; text-transform:uppercase; text-decoration:none; transition:color 0.2s; color:${l === lang ? '#ECF2E0' : 'rgba(236,242,224,0.4)'};`}>
                 {l}
               </a>
             ))}
           </div>
 
-          <!-- Book button -->
-          <a href="#contact" class="hidden md:inline-flex items-center px-4 py-2 border border-amber-500/60 text-amber-400 text-xs tracking-widest uppercase hover:bg-amber-500/10 transition-colors">
+          <!-- Book CTA -->
+          <a href="#contact" style="display:none; padding:0.5rem 1.25rem; border:1px solid rgba(119,17,17,0.8); color:#ECF2E0; font-size:0.7rem; letter-spacing:0.15em; text-transform:uppercase; text-decoration:none; transition:background 0.2s;" class="md:block" onmouseover="this.style.background='rgba(119,17,17,0.3)'" onmouseout="this.style.background='transparent'">
+            {t(lang, 'nav.book')}
+          </a>
+          <a href="#contact" class="hidden md:block" style="padding:0.5rem 1.25rem; border:1px solid rgba(119,17,17,0.8); color:#ECF2E0; font-size:0.7rem; letter-spacing:0.15em; text-transform:uppercase; text-decoration:none;">
             {t(lang, 'nav.book')}
           </a>
         </div>
@@ -86,11 +82,18 @@ const langPaths: Record<Lang, string> = {
     </main>
 
     <!-- Footer -->
-    <footer class="bg-stone-900 border-t border-stone-800 py-12">
-      <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-4 text-stone-500 text-sm">
-        <span class="font-serif text-xl text-amber-400/70 tracking-widest">MALICA</span>
-        <span>© {new Date().getFullYear()} Malica. {t(lang, 'footer.rights')}.</span>
-        <a href="mailto:info@malica.uz" class="hover:text-amber-400 transition-colors">info@malica.uz</a>
+    <footer style="background:#1a1020; border-top:1px solid rgba(119,17,17,0.3); padding:3rem 1.5rem;">
+      <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4" style="color:rgba(236,242,224,0.5); font-size:0.875rem;">
+        <span style="font-family:'Bebas Neue',sans-serif; font-size:1.5rem; letter-spacing:0.15em; color:rgba(236,242,224,0.7);">MALICA</span>
+        <div class="flex flex-col md:flex-row gap-4 items-center text-center">
+          <span>© {new Date().getFullYear()} Malica. {t(lang, 'footer.rights')}.</span>
+          <a href="https://www.instagram.com/malica_restaurant/" target="_blank" style="color:rgba(236,242,224,0.5); text-decoration:none;" onmouseover="this.style.color='#ECF2E0'" onmouseout="this.style.color='rgba(236,242,224,0.5)'">
+            @malica_restaurant
+          </a>
+        </div>
+        <a href="mailto:info@malica.uz" style="color:rgba(236,242,224,0.5); text-decoration:none;" onmouseover="this.style.color='#ECF2E0'" onmouseout="this.style.color='rgba(236,242,224,0.5)'">
+          info@malica.uz
+        </a>
       </div>
     </footer>
 
