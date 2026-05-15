@@ -4,81 +4,333 @@ import { t } from '../../i18n/translations';
 import type { Lang } from '../../i18n/translations';
 
 const lang: Lang = 'uz';
+
+const menuCategories = [
+  {
+    name: 'Nonushta', note: '11:00 gacha', items: [
+      { name: 'Kurka bilan omlet', price: '45 000' },
+      { name: 'Mortadella bilan scramble', price: '48 000' },
+      { name: 'Shakshuka', price: '44 000' },
+      { name: 'Menemen', price: '45 000' },
+      { name: 'Sosiskalar va tuxum qovurma pishloq bilan', price: '38 000' },
+      { name: 'Xurmo bilan jo\'xori bo\'tqasi', price: '39 000' },
+      { name: 'Tovuq va pomidor bilan kruassan', price: '49 000' },
+    ]
+  },
+  {
+    name: 'Salatlar', items: [
+      { name: 'Achchiq chuchuk', price: '42 000' },
+      { name: 'Burrata va pushti pomidor bilan pesto', price: '140 000' },
+      { name: 'Choban salat', price: '69 000' },
+      { name: 'Dudlangan o\'rdak bilan aralash salat', price: '78 000' },
+      { name: 'Tovuqli Sezar', price: '79 000' },
+      { name: 'Fetaki bilan Grek salat', price: '77 000' },
+      { name: 'Rost bif salat', price: '84 000' },
+      { name: 'Mol go\'shti va kinoa bilan iliq salat', price: '76 000' },
+      { name: 'Rukola, semga va krevetka bilan salat', price: '190 000' },
+    ]
+  },
+  {
+    name: "Sho'rvalar", items: [
+      { name: "Yovvoyi guruch bilan mastava", price: '76 000' },
+      { name: "Qaynatma sho'rva", price: '65 000' },
+      { name: "Mol go'shti bilan yasmiq sho'rvasi", price: '59 000' },
+      { name: "Mol tili sho'rvasi", price: '57 000' },
+    ]
+  },
+  {
+    name: 'Issiq gazaklar', items: [
+      { name: 'Burger', price: '82 000' },
+      { name: 'Xamirda qovurilgan tiger krevetka', price: '95 000' },
+      { name: "Qo'y tili pishloq-qo'ziqorin sous bilan", price: '81 000' },
+      { name: "Qo'y go'shti pirogi", price: '84 000' },
+      { name: "Xorazm gumma go'sht bilan — 6 dona", price: '60 000' },
+    ]
+  },
+  {
+    name: 'Asosiy taomlar', items: [
+      { name: 'Devzira guruchidan palov 0.5 kg', price: '280 000', note: '40 daq' },
+      { name: 'Chungara guruchidan palov 0.5 kg', price: '300 000', note: '40 daq' },
+      { name: 'Bayramona palov 0.5 kg', price: '190 000', note: '40 daq' },
+      { name: 'Medalonlar kartoshka bilan', price: '190 000' },
+      { name: 'Marmar Striploin steak (100 g)', price: '170 000', note: '40 daq' },
+      { name: 'Marmar Ribeye steak (100 g)', price: '280 000', note: '40 daq' },
+      { name: "Qo'zi qovurg'asi grill sabzavot bilan", price: '240 000', note: '40 daq' },
+      { name: 'Semga filesi Chop-chop sabzavotlar bilan', price: '225 000' },
+      { name: 'Grill Dorado filesi', price: '280 000' },
+      { name: 'Tiger krevetka pomidor va sarimsoq bilan', price: '260 000' },
+    ]
+  },
+  {
+    name: 'Kabob & Grill', items: [
+      { name: '"Jaz" Mol filesi', price: '44 000 / dona' },
+      { name: 'Tovuq filesi', price: '35 000 / dona' },
+      { name: '"G\'ijduvon" maydalangan', price: '35 000 / dona' },
+      { name: 'Adana kabob', price: '95 000' },
+      { name: 'Beyti kabob', price: '105 000' },
+      { name: 'Tovuq kabob', price: '89 000' },
+      { name: '2 kishilik miksgrill', price: '360 000' },
+    ]
+  },
+  {
+    name: 'Makaron', items: [
+      { name: 'Barak assortisi (6 xil)', price: '280 000' },
+      { name: 'Xorazm «Shivit oshi»', price: '69 000' },
+      { name: 'Bolonez spagetti', price: '86 000' },
+      { name: 'Alfredo fettuchini', price: '84 000' },
+    ]
+  },
+  {
+    name: 'Pizza va Doner', items: [
+      { name: 'Margarita', price: '144 000' },
+      { name: 'Pepperoni', price: '130 000' },
+      { name: 'Doner pizza', price: '165 000' },
+      { name: 'Karishiq pide', price: '172 000' },
+      { name: 'Iskender', price: '155 000' },
+      { name: 'Durum', price: '92 000' },
+    ]
+  },
+  {
+    name: 'Desertlar', items: [
+      { name: 'San Sebastyan Cheesecake', price: '85 000' },
+      { name: 'Havuch dilim baklava muzdek bilan', price: '95 000' },
+      { name: 'Sovuq baklava — 2 dona', price: '60 000' },
+      { name: 'Uy muzdeki: Sumalak va Lavanda', price: '40 000' },
+      { name: 'Meva assorti', price: '180 000' },
+    ]
+  },
+];
 ---
 
 <Layout lang={lang}>
 
-  <section id="home" class="relative min-h-screen flex items-center justify-center overflow-hidden">
-    <div class="absolute inset-0 bg-gradient-to-b from-stone-950 via-stone-900 to-stone-950"></div>
-    <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-amber-900/20 via-transparent to-transparent"></div>
-    <div class="absolute top-1/2 left-0 right-0 h-px bg-amber-500/10"></div>
+  <!-- ═══════════════ HERO ═══════════════ -->
+  <section id="home" class="relative min-h-screen flex items-center justify-center overflow-hidden" style="background:#231828;">
+    <div class="absolute inset-0" style="background:radial-gradient(ellipse at 30% 50%, rgba(119,17,17,0.25) 0%, transparent 60%);"></div>
+    <div class="absolute inset-0" style="background:radial-gradient(ellipse at 70% 50%, rgba(119,17,17,0.1) 0%, transparent 60%);"></div>
+    <div class="absolute" style="top:50%; left:0; right:0; height:1px; background:rgba(119,17,17,0.2);"></div>
 
     <div class="relative z-10 text-center px-6 max-w-4xl mx-auto">
-      <p class="text-amber-400/80 text-xs tracking-[0.4em] uppercase mb-6 font-light">
+      <p style="font-size:0.7rem; letter-spacing:0.4em; text-transform:uppercase; color:rgba(236,242,224,0.5); margin-bottom:1.5rem; font-family:'Space Grotesk',sans-serif;">
         {t(lang, 'hero.subtitle')}
       </p>
-      <h1 class="font-serif text-7xl md:text-9xl tracking-widest text-stone-100 mb-6 leading-none">
+      <h1 style="font-family:'Bebas Neue',sans-serif; font-size:clamp(5rem,18vw,12rem); letter-spacing:0.1em; color:#ECF2E0; line-height:0.9; margin-bottom:1.5rem;">
         MALICA
       </h1>
-      <p class="text-stone-400 text-lg md:text-xl font-light max-w-2xl mx-auto mb-12 italic font-serif">
+      <div style="width:60px; height:2px; background:#771111; margin:0 auto 1.5rem;"></div>
+      <p style="font-family:'Cormorant Garamond',serif; font-style:italic; font-size:clamp(1rem,2.5vw,1.35rem); color:rgba(236,242,224,0.65); max-width:36rem; margin:0 auto 3rem; line-height:1.6;">
         {t(lang, 'hero.tagline')}
       </p>
-      <div class="flex flex-col sm:flex-row gap-4 justify-center">
-        <a href="#contact" class="px-8 py-3 bg-amber-500 text-stone-950 text-sm tracking-widest uppercase font-medium hover:bg-amber-400 transition-colors">
+      <div style="display:flex; flex-wrap:wrap; gap:1rem; justify-content:center;">
+        <a href="#contact" style="padding:0.875rem 2.5rem; background:#771111; color:#ECF2E0; font-size:0.75rem; letter-spacing:0.2em; text-transform:uppercase; text-decoration:none; font-family:'Space Grotesk',sans-serif; font-weight:500;">
           {t(lang, 'hero.cta')}
         </a>
-        <a href="#menu" class="px-8 py-3 border border-stone-600 text-stone-300 text-sm tracking-widest uppercase hover:border-amber-500/60 hover:text-amber-400 transition-colors">
+        <a href="#menu" style="padding:0.875rem 2.5rem; border:1px solid rgba(236,242,224,0.25); color:#ECF2E0; font-size:0.75rem; letter-spacing:0.2em; text-transform:uppercase; text-decoration:none; font-family:'Space Grotesk',sans-serif;">
           {t(lang, 'hero.menu')}
         </a>
       </div>
     </div>
+    <div style="position:absolute; bottom:2rem; left:50%; transform:translateX(-50%);">
+      <div style="width:1px; height:3rem; background:linear-gradient(to bottom, transparent, rgba(119,17,17,0.6));"></div>
+    </div>
   </section>
 
-  <section id="about" class="py-32 px-6">
-    <div class="max-w-5xl mx-auto grid md:grid-cols-2 gap-16 items-center">
+  <!-- ═══════════════ ABOUT ═══════════════ -->
+  <section id="about" style="padding:8rem 1.5rem; background:#1a1020;">
+    <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-16 items-center">
       <div>
-        <p class="text-amber-400/70 text-xs tracking-[0.3em] uppercase mb-4">01 — {t(lang, 'nav.about')}</p>
-        <h2 class="font-serif text-4xl md:text-5xl text-stone-100 mb-6 leading-tight">
+        <p style="font-size:0.65rem; letter-spacing:0.3em; text-transform:uppercase; color:rgba(119,17,17,0.8); margin-bottom:1rem; font-family:'Space Grotesk',sans-serif;">
+          01 — {t(lang, 'nav.about')}
+        </p>
+        <h2 style="font-family:'Bebas Neue',sans-serif; font-size:clamp(2.5rem,6vw,4.5rem); letter-spacing:0.08em; color:#ECF2E0; line-height:1; margin-bottom:1.5rem;">
           {t(lang, 'about.title')}
         </h2>
-        <p class="text-stone-400 text-lg leading-relaxed font-light">
+        <div style="width:40px; height:2px; background:#771111; margin-bottom:1.5rem;"></div>
+        <p style="font-family:'Space Grotesk',sans-serif; font-size:1rem; line-height:1.8; color:rgba(236,242,224,0.65); margin-bottom:1.5rem;">
           {t(lang, 'about.text')}
         </p>
+        <p style="font-family:'Cormorant Garamond',serif; font-style:italic; font-size:1.1rem; color:rgba(236,242,224,0.5);">
+          — Malica restoran, Toshkent
+        </p>
       </div>
-      <div class="relative h-80 bg-stone-900 border border-stone-800 flex items-center justify-center">
-        <span class="text-stone-700 text-sm tracking-widest uppercase">Ichki ko'rinish</span>
-        <div class="absolute -top-3 -left-3 w-16 h-16 border-t-2 border-l-2 border-amber-500/40"></div>
-        <div class="absolute -bottom-3 -right-3 w-16 h-16 border-b-2 border-r-2 border-amber-500/40"></div>
+      <div style="position:relative; height:24rem; background:rgba(119,17,17,0.08); border:1px solid rgba(119,17,17,0.2); display:flex; align-items:center; justify-content:center;">
+        <p style="font-size:0.7rem; letter-spacing:0.2em; text-transform:uppercase; color:rgba(236,242,224,0.2);">Interyel foto</p>
+        <div style="position:absolute; top:-4px; left:-4px; width:3rem; height:3rem; border-top:2px solid #771111; border-left:2px solid #771111;"></div>
+        <div style="position:absolute; bottom:-4px; right:-4px; width:3rem; height:3rem; border-bottom:2px solid #771111; border-right:2px solid #771111;"></div>
       </div>
     </div>
   </section>
 
-  <section id="contact" class="py-32 px-6">
-    <div class="max-w-5xl mx-auto grid md:grid-cols-2 gap-16">
+  <!-- ═══════════════ MENU ═══════════════ -->
+  <section id="menu" style="padding:8rem 1.5rem; background:#231828;">
+    <div class="max-w-6xl mx-auto">
+      <div style="text-align:center; margin-bottom:4rem;">
+        <p style="font-size:0.65rem; letter-spacing:0.3em; text-transform:uppercase; color:rgba(119,17,17,0.8); margin-bottom:1rem;">
+          02 — {t(lang, 'nav.menu')}
+        </p>
+        <h2 style="font-family:'Bebas Neue',sans-serif; font-size:clamp(2.5rem,6vw,4.5rem); letter-spacing:0.08em; color:#ECF2E0; line-height:1; margin-bottom:1rem;">
+          {t(lang, 'menu.title')}
+        </h2>
+        <div style="width:40px; height:2px; background:#771111; margin:0 auto;"></div>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-x-16 gap-y-10">
+        {menuCategories.map(cat => (
+          <div>
+            <div style="display:flex; align-items:center; gap:1rem; margin-bottom:1.25rem;">
+              <h3 style="font-family:'Bebas Neue',sans-serif; font-size:1.5rem; letter-spacing:0.1em; color:#ECF2E0;">
+                {cat.name}
+              </h3>
+              {cat.note && (
+                <span style="font-size:0.65rem; letter-spacing:0.1em; color:rgba(119,17,17,0.8); text-transform:uppercase; border:1px solid rgba(119,17,17,0.4); padding:0.15rem 0.5rem;">
+                  {cat.note}
+                </span>
+              )}
+            </div>
+            <div style="border-top:1px solid rgba(119,17,17,0.25); padding-top:0.75rem;">
+              {cat.items.map(item => (
+                <div style="display:flex; justify-content:space-between; align-items:baseline; padding:0.5rem 0; border-bottom:1px solid rgba(236,242,224,0.05);">
+                  <span style="font-family:'Space Grotesk',sans-serif; font-size:0.875rem; color:rgba(236,242,224,0.75); flex:1; padding-right:1rem; line-height:1.4;">
+                    {item.name}
+                    {item.note && <span style="font-size:0.65rem; color:rgba(119,17,17,0.7); margin-left:0.5rem;">• {item.note}</span>}
+                  </span>
+                  <span style="font-family:'Space Grotesk',sans-serif; font-size:0.8rem; color:#ECF2E0; white-space:nowrap; font-weight:500;">
+                    {item.price}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <p style="text-align:center; margin-top:3rem; font-size:0.75rem; letter-spacing:0.1em; color:rgba(236,242,224,0.3);">
+        Narxlar so'mda. To'liq menyu restoranda mavjud.
+      </p>
+    </div>
+  </section>
+
+  <!-- ═══════════════ EVENTS ═══════════════ -->
+  <section id="events" style="padding:8rem 1.5rem; background:#1a1020;">
+    <div class="max-w-6xl mx-auto">
+      <div style="text-align:center; margin-bottom:4rem;">
+        <p style="font-size:0.65rem; letter-spacing:0.3em; text-transform:uppercase; color:rgba(119,17,17,0.8); margin-bottom:1rem;">
+          03 — {t(lang, 'nav.events')}
+        </p>
+        <h2 style="font-family:'Bebas Neue',sans-serif; font-size:clamp(2.5rem,6vw,4.5rem); letter-spacing:0.08em; color:#ECF2E0; line-height:1; margin-bottom:1rem;">
+          {t(lang, 'events.title')}
+        </h2>
+        <div style="width:40px; height:2px; background:#771111; margin:0 auto 1.5rem;"></div>
+        <p style="font-family:'Cormorant Garamond',serif; font-style:italic; font-size:1.2rem; color:rgba(236,242,224,0.5);">
+          {t(lang, 'events.subtitle')}
+        </p>
+      </div>
+
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-px" style="background:rgba(119,17,17,0.2);">
+        {[
+          { icon: '🎂', label: "Tug'ilgan kunlar", sub: 'Birthday Party' },
+          { icon: '💍', label: "To'ylar", sub: 'Wedding Banquet' },
+          { icon: '🏢', label: 'Korporativlar', sub: 'Corporate Events' },
+          { icon: '🎉', label: 'Bayramlar', sub: 'Celebrations' },
+        ].map(ev => (
+          <div style="background:#1a1020; padding:3rem 1.5rem; text-align:center;">
+            <div style="font-size:2rem; margin-bottom:1rem;">{ev.icon}</div>
+            <h3 style="font-family:'Bebas Neue',sans-serif; font-size:1.4rem; letter-spacing:0.08em; color:#ECF2E0; margin-bottom:0.25rem;">
+              {ev.label}
+            </h3>
+            <p style="font-size:0.65rem; letter-spacing:0.15em; text-transform:uppercase; color:rgba(119,17,17,0.7);">
+              {ev.sub}
+            </p>
+          </div>
+        ))}
+      </div>
+
+      <div style="text-align:center; margin-top:3rem;">
+        <a href="#contact" style="display:inline-block; padding:0.875rem 2.5rem; border:1px solid rgba(119,17,17,0.6); color:#ECF2E0; font-size:0.75rem; letter-spacing:0.2em; text-transform:uppercase; text-decoration:none; font-family:'Space Grotesk',sans-serif;">
+          {t(lang, 'events.cta')}
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ GALLERY ═══════════════ -->
+  <section id="gallery" style="padding:8rem 1.5rem; background:#231828;">
+    <div class="max-w-6xl mx-auto">
+      <div style="text-align:center; margin-bottom:4rem;">
+        <p style="font-size:0.65rem; letter-spacing:0.3em; text-transform:uppercase; color:rgba(119,17,17,0.8); margin-bottom:1rem;">
+          04 — {t(lang, 'nav.gallery')}
+        </p>
+        <h2 style="font-family:'Bebas Neue',sans-serif; font-size:clamp(2.5rem,6vw,4.5rem); letter-spacing:0.08em; color:#ECF2E0; margin-bottom:1rem;">
+          {t(lang, 'gallery.title')}
+        </h2>
+        <div style="width:40px; height:2px; background:#771111; margin:0 auto 1rem;"></div>
+        <a href="https://www.instagram.com/malica_restaurant/" target="_blank" style="font-size:0.8rem; color:rgba(119,17,17,0.8); text-decoration:none; letter-spacing:0.1em;">
+          @malica_restaurant
+        </a>
+      </div>
+      <div class="grid grid-cols-2 md:grid-cols-3 gap-3">
+        {Array.from({length: 6}).map((_, i) => (
+          <div style={`background:rgba(119,17,17,0.08); border:1px solid rgba(119,17,17,0.15); display:flex; align-items:center; justify-content:center; ${i === 0 ? 'grid-column:span 2; height:18rem;' : 'height:12rem;'}`}>
+            <p style="font-size:0.65rem; letter-spacing:0.2em; text-transform:uppercase; color:rgba(236,242,224,0.15);">Foto {i + 1}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ CONTACT ═══════════════ -->
+  <section id="contact" style="padding:8rem 1.5rem; background:#1a1020;">
+    <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-16">
       <div>
-        <p class="text-amber-400/70 text-xs tracking-[0.3em] uppercase mb-4">05 — {t(lang, 'nav.contact')}</p>
-        <h2 class="font-serif text-4xl md:text-5xl text-stone-100 mb-8">
+        <p style="font-size:0.65rem; letter-spacing:0.3em; text-transform:uppercase; color:rgba(119,17,17,0.8); margin-bottom:1rem;">
+          05 — {t(lang, 'nav.contact')}
+        </p>
+        <h2 style="font-family:'Bebas Neue',sans-serif; font-size:clamp(2.5rem,6vw,4rem); letter-spacing:0.08em; color:#ECF2E0; margin-bottom:2rem;">
           {t(lang, 'contact.title')}
         </h2>
-        <div class="space-y-4 text-stone-400">
+        <div style="display:flex; flex-direction:column; gap:1.5rem;">
           <div>
-            <p class="text-stone-600 text-xs uppercase tracking-widest mb-1">Manzil</p>
-            <p>Toshkent, O'zbekiston</p>
+            <p style="font-size:0.6rem; letter-spacing:0.2em; text-transform:uppercase; color:rgba(119,17,17,0.7); margin-bottom:0.25rem;">Manzil</p>
+            <p style="color:rgba(236,242,224,0.75);">Toshkent, O'zbekiston</p>
           </div>
           <div>
-            <p class="text-stone-600 text-xs uppercase tracking-widest mb-1">Email</p>
-            <a href="mailto:info@malica.uz" class="hover:text-amber-400 transition-colors">info@malica.uz</a>
+            <p style="font-size:0.6rem; letter-spacing:0.2em; text-transform:uppercase; color:rgba(119,17,17,0.7); margin-bottom:0.25rem;">Ish vaqti</p>
+            <p style="color:rgba(236,242,224,0.75);">Har kuni, 12:00 — 23:00</p>
+          </div>
+          <div>
+            <p style="font-size:0.6rem; letter-spacing:0.2em; text-transform:uppercase; color:rgba(119,17,17,0.7); margin-bottom:0.25rem;">Email</p>
+            <a href="mailto:info@malica.uz" style="color:rgba(236,242,224,0.75); text-decoration:none;">info@malica.uz</a>
+          </div>
+          <div>
+            <p style="font-size:0.6rem; letter-spacing:0.2em; text-transform:uppercase; color:rgba(119,17,17,0.7); margin-bottom:0.25rem;">Instagram</p>
+            <a href="https://www.instagram.com/malica_restaurant/" target="_blank" style="color:rgba(236,242,224,0.75); text-decoration:none;">@malica_restaurant</a>
           </div>
         </div>
       </div>
+
       <div>
-        <h3 class="font-serif text-2xl text-stone-200 mb-6">{t(lang, 'contact.book_title')}</h3>
-        <form action="https://formsubmit.co/info@malica.uz" method="POST" class="space-y-4">
+        <h3 style="font-family:'Bebas Neue',sans-serif; font-size:2rem; letter-spacing:0.08em; color:#ECF2E0; margin-bottom:1.5rem;">
+          {t(lang, 'contact.book_title')}
+        </h3>
+        <form action="https://formsubmit.co/info@malica.uz" method="POST" style="display:flex; flex-direction:column; gap:1rem;">
           <input type="hidden" name="_subject" value="Yangi bron — Malica" />
           <input type="hidden" name="_captcha" value="false" />
-          <input type="text" name="name" placeholder={t(lang, 'contact.name')} required class="w-full bg-stone-900 border border-stone-700 px-4 py-3 text-stone-300 placeholder-stone-600 focus:outline-none focus:border-amber-500/60 transition-colors" />
-          <input type="tel" name="phone" placeholder={t(lang, 'contact.phone')} required class="w-full bg-stone-900 border border-stone-700 px-4 py-3 text-stone-300 placeholder-stone-600 focus:outline-none focus:border-amber-500/60 transition-colors" />
-          <button type="submit" class="w-full bg-amber-500 text-stone-950 py-3 text-sm tracking-widest uppercase font-medium hover:bg-amber-400 transition-colors">
+          <input type="hidden" name="_next" value="https://malica.uz/uz?booked=1" />
+
+          <input type="text" name="name" placeholder={t(lang, 'contact.name')} required
+            style="background:rgba(236,242,224,0.05); border:1px solid rgba(119,17,17,0.3); padding:0.875rem 1rem; color:#ECF2E0; font-family:'Space Grotesk',sans-serif; font-size:0.875rem; outline:none; width:100%;" />
+          <input type="tel" name="phone" placeholder={t(lang, 'contact.phone')} required
+            style="background:rgba(236,242,224,0.05); border:1px solid rgba(119,17,17,0.3); padding:0.875rem 1rem; color:#ECF2E0; font-family:'Space Grotesk',sans-serif; font-size:0.875rem; outline:none; width:100%;" />
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem;">
+            <input type="number" name="guests" min="1" max="300" placeholder={t(lang, 'contact.guests')}
+              style="background:rgba(236,242,224,0.05); border:1px solid rgba(119,17,17,0.3); padding:0.875rem 1rem; color:#ECF2E0; font-family:'Space Grotesk',sans-serif; font-size:0.875rem; outline:none; width:100%;" />
+            <input type="date" name="date"
+              style="background:rgba(236,242,224,0.05); border:1px solid rgba(119,17,17,0.3); padding:0.875rem 1rem; color:rgba(236,242,224,0.5); font-family:'Space Grotesk',sans-serif; font-size:0.875rem; outline:none; width:100%; color-scheme:dark;" />
+          </div>
+          <textarea name="comment" placeholder="Izohlar (ixtiyoriy)" rows="3"
+            style="background:rgba(236,242,224,0.05); border:1px solid rgba(119,17,17,0.3); padding:0.875rem 1rem; color:#ECF2E0; font-family:'Space Grotesk',sans-serif; font-size:0.875rem; outline:none; resize:vertical; width:100%;"></textarea>
+          <button type="submit"
+            style="background:#771111; color:#ECF2E0; padding:0.875rem; font-family:'Space Grotesk',sans-serif; font-size:0.75rem; letter-spacing:0.2em; text-transform:uppercase; font-weight:500; border:none; cursor:pointer; width:100%;">
             {t(lang, 'contact.send')}
           </button>
         </form>
