@@ -5,7 +5,7 @@ import type { Lang } from '../i18n/translations';
 
 const lang: Lang = 'ru';
 
-const menuCategories = [
+const foodMenu = [
   {
     name: 'Завтраки', note: 'до 11:00', items: [
       { name: 'Омлет с индейкой', price: '45 000' },
@@ -14,7 +14,18 @@ const menuCategories = [
       { name: 'Менемен', price: '45 000' },
       { name: 'Сосиски и яичница с сыром', price: '38 000' },
       { name: 'Каша овсяная с финиками', price: '39 000' },
-      { name: 'Круассан с курицей и томатами', price: '49 000' },
+      { name: 'Круассан с куриной грудкой и томатами', price: '49 000' },
+      { name: 'Круассаны', price: '37 000' },
+    ]
+  },
+  {
+    name: 'Закуски', items: [
+      { name: 'Мясная нарезка (750 гр) — казы, куриный рулет, говяжий рулет, индейка', price: '390 000' },
+      { name: 'Сырная тарелка', price: '320 000' },
+      { name: 'Овощное ассорти', price: '65 000' },
+      { name: 'Домашние малосольные огурцы', price: '55 000' },
+      { name: 'Хорезмский помидор «3 дня»', price: '35 000' },
+      { name: 'Ассорти из Мезе — баклажан, хумус, ажили, болгарский, сузьма с тапенада, оливки', price: '64 000' },
     ]
   },
   {
@@ -22,12 +33,14 @@ const menuCategories = [
       { name: 'Аччик чучук', price: '42 000' },
       { name: 'Буррата с розовыми томатами и песто', price: '140 000' },
       { name: 'Чобан салат', price: '69 000' },
-      { name: 'Микс с подкопченным утиным филе', price: '78 000' },
+      { name: 'Микс салат с подкопченным утиным филе, цитрусами и арахисовым дрессингом', price: '78 000' },
       { name: 'Цезарь с курицей', price: '79 000' },
       { name: 'Греческий с Фетаки', price: '77 000' },
       { name: 'Салат с Ростбифом', price: '84 000' },
       { name: 'Тёплый салат с говяжьей вырезкой и киноа', price: '76 000' },
       { name: 'Салат с рукколой, лососем и креветками', price: '190 000' },
+      { name: 'Говяжий язык с авокадо, сметанный соус', price: '84 000' },
+      { name: 'Хрустящий баклажан', price: '44 000' },
     ]
   },
   {
@@ -41,10 +54,24 @@ const menuCategories = [
   {
     name: 'Горячие закуски', items: [
       { name: 'Бургер', price: '82 000' },
-      { name: 'Тигровые креветки в кляре', price: '95 000' },
+      { name: 'Курочка КФС', price: '44 000' },
+      { name: 'Спринг роллы с курицей и сыром, жареная чучвара (с чесночным айоли)', price: '34 000' },
+      { name: 'Тигровые креветки в кляре с шрирача айоли', price: '95 000' },
+      { name: 'Хорезмская Гумма с мясом 6 шт', price: '60 000' },
       { name: 'Бараньи язычки с сырно-грибным соусом', price: '81 000' },
       { name: 'Пирог пастуха с песочной крошкой', price: '84 000' },
-      { name: 'Хорезмская Гумма с мясом 6 шт', price: '60 000' },
+    ]
+  },
+  {
+    name: 'Суши и роллы', items: [
+      { name: 'Сет 1 — Фила классик, Фила опалённая, Фила креветки, Фила угорь', price: '89 000' },
+      { name: 'Сет 2 — Запечённые с сыром и тобико, с курицей, с лососем, с угрём', price: '88 000' },
+      { name: 'Суши с лососем', price: '28 000' },
+      { name: 'Суши с угрём', price: '29 000' },
+      { name: 'Суши с креветкой', price: '27 000' },
+      { name: 'Суши с тунцом', price: '27 000' },
+      { name: 'Калифорния', price: '28 000' },
+      { name: 'Ролл «Одил»', price: '26 000' },
     ]
   },
   {
@@ -56,26 +83,38 @@ const menuCategories = [
       { name: 'Мраморный стейк Стриплойн (100 гр)', price: '170 000', note: '40 мин' },
       { name: 'Мраморный стейк Рибай (100 гр)', price: '280 000', note: '40 мин' },
       { name: 'Каре ягненка с овощами на гриле', price: '240 000', note: '40 мин' },
+      { name: 'Вок с бон филе и овощами', price: '135 000' },
+      { name: 'Бедро цыплёнка на гриле с брокколи и ромеско соусом', price: '95 000' },
       { name: 'Филе лосося с Чоп-чоп овощами', price: '225 000' },
       { name: 'Филе Дорадо на гриле', price: '280 000' },
+      { name: 'Филе Сибаса с пюре и морковью', price: '290 000' },
       { name: 'Тигровые креветки с томатами и чесноком', price: '260 000' },
     ]
   },
   {
     name: 'Шашлык', items: [
-      { name: '"Жаз" Говяжье филе', price: '44 000 / шт' },
+      { name: '«Жаз» Говяжье филе', price: '44 000 / шт' },
       { name: 'Куриное филе', price: '35 000 / шт' },
-      { name: '"Гиждуван" молотый', price: '35 000 / шт' },
+      { name: '«Гиждуван» молотый', price: '35 000 / шт' },
+      { name: '«Долина Солнца» молотый', price: '38 000 / шт' },
+      { name: '«Хорезм» молотый', price: '35 000 / шт' },
+      { name: '«Сыр» молотый', price: '40 000 / шт' },
+      { name: 'Колбаски говяжьи', price: '95 000' },
+      { name: 'Колбаски куриные с сыром', price: '95 000' },
       { name: 'Адана кебаб', price: '95 000' },
       { name: 'Бейти кебаб', price: '105 000' },
       { name: 'Кебаб куриный', price: '89 000' },
-      { name: 'Микс гриль на 2 персон', price: '360 000' },
+      { name: 'Куриные крылышки', price: '72 000' },
+      { name: 'Кофте с сыром', price: '95 000' },
+      { name: 'Микс гриль для 2 персон', price: '360 000' },
     ]
   },
   {
     name: 'Паста', items: [
       { name: 'Барак ассорти (6 видов)', price: '280 000' },
+      { name: 'Барак 1 порция 6 шт', price: '48 000' },
       { name: 'Хорезмская «Шивит оши»', price: '69 000' },
+      { name: 'Манты с мясом 1 шт', price: '14 000' },
       { name: 'Спагетти Болоньезе', price: '86 000' },
       { name: 'Феттучини Альфредо', price: '84 000' },
     ]
@@ -84,10 +123,42 @@ const menuCategories = [
     name: 'Пицца и Донер', items: [
       { name: 'Маргарита', price: '144 000' },
       { name: 'Пепперони', price: '130 000' },
+      { name: 'Микс пицца', price: '160 000' },
       { name: 'Донар пицца', price: '165 000' },
       { name: 'Каришик пиде', price: '172 000' },
+      { name: 'Суджукли пиде', price: '105 000' },
+      { name: 'Пейнирли пиде', price: '100 000' },
+      { name: 'Кушбаши пиде', price: '144 000' },
+      { name: 'Киймали пиде', price: '110 000' },
+      { name: 'Донар с рисом', price: '140 000' },
       { name: 'Искандер', price: '155 000' },
       { name: 'Дурум', price: '92 000' },
+      { name: 'Донар в булочке', price: '58 000' },
+    ]
+  },
+  {
+    name: 'Гарниры', items: [
+      { name: 'Рис', price: '27 000' },
+      { name: 'Картофель фри', price: '30 000' },
+      { name: 'Картофельное пюре', price: '35 000' },
+      { name: 'Овощи вок', price: '35 000' },
+      { name: 'Брокколи с Дукка', price: '38 000' },
+    ]
+  },
+  {
+    name: 'Выпечка и Хлеб', items: [
+      { name: 'Самса с говядиной 2 шт', price: '30 000' },
+      { name: 'Хлебный ассорти: Мини патир, Ржано-отрубной, Помидорли нон, Чурак нон', price: '35 000' },
+      { name: 'Афган нон', price: '21 000' },
+      { name: 'Пиде', price: '15 000' },
+    ]
+  },
+  {
+    name: 'Соусы', items: [
+      { name: 'Томатный', price: '20 000' },
+      { name: 'Песто', price: '25 000' },
+      { name: 'Демиглас перечный', price: '30 000' },
+      { name: 'Табаско', price: '15 000' },
     ]
   },
   {
@@ -100,110 +171,250 @@ const menuCategories = [
     ]
   },
 ];
+
+const barMenu = [
+  {
+    name: 'Коктейли', items: [
+      { name: 'French 75 (0,15л)', price: '90 000' },
+      { name: 'Bellini (0,15л)', price: '90 000' },
+      { name: 'Aperol Spritz (0,33л)', price: '110 000' },
+      { name: 'Negroni (0,12л)', price: '110 000' },
+      { name: 'Whiskey Sour (0,12л)', price: '90 000' },
+      { name: 'Gin Tonic (0,25л)', price: '90 000' },
+      { name: 'Daiquiri (0,12л)', price: '90 000' },
+      { name: 'Margarita (0,12л)', price: '90 000' },
+      { name: 'Cosmopolitan (0,12л)', price: '90 000' },
+      { name: 'Long Island (0,25л)', price: '110 000' },
+    ]
+  },
+  {
+    name: 'Лимонады (0,4л / 1л)', items: [
+      { name: 'Манго — Маракуйя', price: '70 000 / 130 000' },
+      { name: 'Мохито', price: '40 000 / 70 000' },
+      { name: 'Смородина — Лайм', price: '40 000 / 70 000' },
+      { name: 'Классический с мятой', price: '40 000 / 70 000' },
+      { name: 'Малина — Персик', price: '40 000 / 70 000' },
+      { name: 'Пряная облепиха', price: '45 000 / 80 000' },
+      { name: 'Морс Клюква — Смородина', price: '30 000 / 70 000' },
+    ]
+  },
+  {
+    name: 'Кофе', items: [
+      { name: 'Эспрессо', price: '23 000' },
+      { name: 'Американо', price: '25 000' },
+      { name: 'Капучино', price: '32 000' },
+      { name: 'Латте', price: '26 000' },
+      { name: 'Флэт уайт', price: '29 000' },
+      { name: 'Раф', price: '39 000' },
+      { name: 'Айс американо', price: '30 000' },
+      { name: 'Айс капучино', price: '39 000' },
+      { name: 'Айс латте', price: '35 000' },
+    ]
+  },
+  {
+    name: 'Чай (1л)', items: [
+      { name: 'Ассам (Чёрный Листовой)', price: '25 000' },
+      { name: 'Сенча (Зелёный Листовой)', price: '25 000' },
+      { name: 'Эрл грей', price: '25 000' },
+      { name: 'Сливочный Улун', price: '25 000' },
+      { name: 'Жасмин Улун', price: '25 000' },
+      { name: 'Чай Бардак', price: '3 000' },
+      { name: 'Ягодный авторский', price: '50 000' },
+      { name: 'Облепиха — Имбирь', price: '58 000' },
+      { name: 'Смородина — Чабрец', price: '50 000' },
+      { name: 'Персик — Ваниль', price: '50 000' },
+      { name: 'Марокканский', price: '50 000' },
+      { name: 'Ташкентский', price: '50 000' },
+    ]
+  },
+  {
+    name: 'Молочные коктейли', items: [
+      { name: 'Банановый', price: '55 000' },
+      { name: 'Oreo', price: '67 000' },
+      { name: 'Ванильный', price: '51 000' },
+      { name: 'Ягодный', price: '65 000' },
+      { name: 'Чёрный шоколад', price: '55 000' },
+      { name: 'Белый шоколад', price: '59 000' },
+    ]
+  },
+  {
+    name: 'Напитки и соки', items: [
+      { name: 'Coca Cola / Fanta / Sprite (0,25л)', price: '25 000' },
+      { name: 'Coca Cola Zero (0,25л)', price: '25 000' },
+      { name: 'Red Bull (0,25л)', price: '40 000' },
+      { name: 'Сок Rich Яблоко/Вишня (1л)', price: '70 000' },
+      { name: 'Сок Rich Апельсин/Ананас (1л)', price: '80 000' },
+      { name: 'Свежевыжатый сок Апельсин/Яблоко/Морковь (0,3л)', price: '65 000' },
+      { name: 'Blanc Blue (0,25л / 0,75л)', price: '25 000 / 50 000' },
+      { name: 'Chortoq Premium (0,33л / 0,75л)', price: '40 000 / 70 000' },
+    ]
+  },
+  {
+    name: 'Виски', items: [
+      { name: "Ballantine's Finest (50мл / 0,5л)", price: '95 000 / 875 000' },
+      { name: 'Chivas Regal 12 yo (50мл / 0,5л)', price: '181 000 / 1 700 000' },
+      { name: 'Monkey Shoulder (50мл / 0,5л)', price: '191 000 / 1 760 000' },
+      { name: 'Glenfiddich 15 yo (50мл / 0,7л)', price: '243 000 / 3 655 000' },
+      { name: 'Macallan 12 yo (50мл / 0,7л)', price: '260 000 / 6 475 000' },
+      { name: 'Jameson (50мл / 0,5л)', price: '128 000 / 1 120 000' },
+      { name: 'Jack Daniels Black (50мл / 0,5л)', price: '165 000 / 1 440 000' },
+      { name: 'Togouchi Single Malt (50мл / 0,7л)', price: '285 000 / 3 850 000' },
+    ]
+  },
+  {
+    name: 'Вино', items: [
+      { name: 'Spumante / Macchiato, Veneto (игристое)', price: '650 000' },
+      { name: 'Cava / Vega Medien, Spain (игристое)', price: '770 000' },
+      { name: 'Crémant de Limoux / Grande Cuvée, France (игристое)', price: '1 150 000' },
+      { name: 'Rkatsiteli / Askaneli, Georgia (белое)', price: '553 000' },
+      { name: 'Pinot Grigio / Insieme, Italy (белое)', price: '590 000' },
+      { name: 'Chardonnay / Corte Giara, Italy (белое)', price: '650 000' },
+      { name: 'Sauvignon Blanc / Brancott Estate, New Zealand (белое)', price: '980 000' },
+      { name: 'Saperavi / Askaneli, Georgia (красное)', price: '566 000' },
+      { name: 'Malbec / Antigal, Argentina (красное)', price: '690 000' },
+      { name: 'Pinot Noir / Brancott Estate, New Zealand (красное)', price: '980 000' },
+      { name: 'Barolo / Mauro Molino, Italy (красное)', price: '3 900 000' },
+    ]
+  },
+  {
+    name: 'Крепкий алкоголь', items: [
+      { name: 'Bacardi Carta Blanca (50мл / 1л)', price: '75 000 / 1 350 000' },
+      { name: 'Zacapa Centenario 23 yo (50мл / 0,7л)', price: '211 000 / 2 675 000' },
+      { name: 'Grey Goose Водка (0,5л)', price: '1 520 000' },
+      { name: 'Bombay Sapphire Джин (0,5л)', price: '960 000' },
+      { name: 'Olmeca Silver Текила (50мл / 0,7л)', price: '91 000 / 1 320 000' },
+      { name: 'Hennessy VS (50мл / 0,5л)', price: '185 000 / 1 750 000' },
+      { name: 'Hennessy XO (50мл / 0,7л)', price: '750 000 / 9 550 000' },
+      { name: 'Cointreau / Aperol / Campari (ликёры)', price: '76–81 000' },
+    ]
+  },
+  {
+    name: 'Пиво', items: [
+      { name: 'Bud (0,44л)', price: '60 000' },
+      { name: 'Hoegaarden (0,44л)', price: '75 000' },
+      { name: 'Paulaner Munchner Hell (0,5л)', price: '145 000' },
+      { name: 'Paulaner Weissbier (0,5л)', price: '145 000' },
+      { name: 'Hoegaarden безалкогольное (0,44л)', price: '45 000' },
+      { name: 'Пивной Сет (фисташки, миндаль, кешью, арахис, курт)', price: '260 000' },
+    ]
+  },
+];
 ---
 
 <Layout lang={lang}>
 
   <!-- ═══════════════ HERO ═══════════════ -->
-  <section id="home" class="relative min-h-screen flex items-center justify-center overflow-hidden" style="background:#231828;">
-    <!-- Gradient overlays -->
-    <div class="absolute inset-0" style="background:radial-gradient(ellipse at 30% 50%, rgba(119,17,17,0.25) 0%, transparent 60%);"></div>
-    <div class="absolute inset-0" style="background:radial-gradient(ellipse at 70% 50%, rgba(119,17,17,0.1) 0%, transparent 60%);"></div>
-    <!-- Decorative horizontal line -->
-    <div class="absolute" style="top:50%; left:0; right:0; height:1px; background:rgba(119,17,17,0.2);"></div>
+  <section id="home" style="position:relative; min-height:100vh; display:flex; align-items:center; justify-content:center; overflow:hidden; background:#0D0D0D;">
+    <!-- Subtle radial glow -->
+    <div style="position:absolute; inset:0; background:radial-gradient(ellipse at 50% 60%, rgba(119,17,17,0.18) 0%, transparent 65%);"></div>
+    <!-- Grain texture overlay -->
+    <div style="position:absolute; inset:0; opacity:0.03; background-image:url('data:image/svg+xml,%3Csvg viewBox=%220 0 200 200%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cfilter id=%22n%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.9%22 numOctaves=%224%22 stitchTiles=%22stitch%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23n)%22/%3E%3C/svg%3E'); background-size:200px;"></div>
 
-    <div class="relative z-10 text-center px-6 max-w-4xl mx-auto">
-      <p style="font-size:0.7rem; letter-spacing:0.4em; text-transform:uppercase; color:rgba(236,242,224,0.5); margin-bottom:1.5rem; font-family:'Space Grotesk',sans-serif;">
+    <div style="position:relative; z-index:10; text-align:center; padding:0 1.5rem; max-width:600px; margin:0 auto;">
+      <!-- Vertical logo -->
+      <img src="/logo-vertical.jpg" alt="Malica Restaurant" style="width:280px; max-width:80vw; margin:0 auto 2.5rem; display:block;" />
+
+      <p style="font-family:'Space Grotesk',sans-serif; font-size:0.7rem; letter-spacing:0.35em; text-transform:uppercase; color:rgba(236,242,224,0.45); margin-bottom:1.25rem;">
         {t(lang, 'hero.subtitle')}
       </p>
 
-      <h1 style="font-family:'Bebas Neue',sans-serif; font-size:clamp(5rem,18vw,12rem); letter-spacing:0.1em; color:#ECF2E0; line-height:0.9; margin-bottom:1.5rem;">
-        MALICA
-      </h1>
-
-      <div style="width:60px; height:2px; background:#771111; margin:0 auto 1.5rem;"></div>
-
-      <p style="font-family:'Cormorant Garamond',serif; font-style:italic; font-size:clamp(1rem,2.5vw,1.35rem); color:rgba(236,242,224,0.65); max-width:36rem; margin:0 auto 3rem; line-height:1.6;">
+      <p style="font-family:'Cormorant Garamond',serif; font-style:italic; font-size:clamp(1.1rem,2.5vw,1.4rem); color:rgba(236,242,224,0.6); max-width:34rem; margin:0 auto 2.5rem; line-height:1.7;">
         {t(lang, 'hero.tagline')}
       </p>
 
       <div style="display:flex; flex-wrap:wrap; gap:1rem; justify-content:center;">
-        <a href="#contact" style="padding:0.875rem 2.5rem; background:#771111; color:#ECF2E0; font-size:0.75rem; letter-spacing:0.2em; text-transform:uppercase; text-decoration:none; font-family:'Space Grotesk',sans-serif; font-weight:500;">
+        <a href="#contact" style="padding:0.875rem 2.5rem; background:#771111; color:#ECF2E0; font-family:'Space Grotesk',sans-serif; font-size:0.7rem; letter-spacing:0.22em; text-transform:uppercase; text-decoration:none; font-weight:500;">
           {t(lang, 'hero.cta')}
         </a>
-        <a href="#menu" style="padding:0.875rem 2.5rem; border:1px solid rgba(236,242,224,0.25); color:#ECF2E0; font-size:0.75rem; letter-spacing:0.2em; text-transform:uppercase; text-decoration:none; font-family:'Space Grotesk',sans-serif;">
+        <a href="#menu" style="padding:0.875rem 2.5rem; border:1px solid rgba(236,242,224,0.2); color:rgba(236,242,224,0.75); font-family:'Space Grotesk',sans-serif; font-size:0.7rem; letter-spacing:0.22em; text-transform:uppercase; text-decoration:none;">
           {t(lang, 'hero.menu')}
         </a>
       </div>
     </div>
 
-    <!-- Scroll indicator -->
-    <div style="position:absolute; bottom:2rem; left:50%; transform:translateX(-50%); display:flex; flex-direction:column; align-items:center; gap:0.5rem;">
-      <div style="width:1px; height:3rem; background:linear-gradient(to bottom, transparent, rgba(119,17,17,0.6));"></div>
+    <!-- Scroll line -->
+    <div style="position:absolute; bottom:2.5rem; left:50%; transform:translateX(-50%); display:flex; flex-direction:column; align-items:center; gap:0.4rem;">
+      <div style="width:1px; height:3.5rem; background:linear-gradient(to bottom, transparent, rgba(119,17,17,0.5));"></div>
     </div>
   </section>
 
   <!-- ═══════════════ ABOUT ═══════════════ -->
-  <section id="about" style="padding:8rem 1.5rem; background:#1a1020;">
-    <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-16 items-center">
+  <section id="about" style="padding:9rem 1.5rem; background:#111111;">
+    <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-20 items-center">
       <div>
-        <p style="font-size:0.65rem; letter-spacing:0.3em; text-transform:uppercase; color:rgba(119,17,17,0.8); margin-bottom:1rem; font-family:'Space Grotesk',sans-serif;">
+        <p style="font-family:'Space Grotesk',sans-serif; font-size:0.6rem; letter-spacing:0.3em; text-transform:uppercase; color:#771111; margin-bottom:1.2rem;">
           01 — {t(lang, 'nav.about')}
         </p>
-        <h2 style="font-family:'Bebas Neue',sans-serif; font-size:clamp(2.5rem,6vw,4.5rem); letter-spacing:0.08em; color:#ECF2E0; line-height:1; margin-bottom:1.5rem;">
+        <h2 style="font-family:'Cormorant Garamond',serif; font-size:clamp(2.2rem,5vw,3.8rem); font-weight:300; color:#ECF2E0; line-height:1.15; margin-bottom:1.5rem; letter-spacing:0.02em;">
           {t(lang, 'about.title')}
         </h2>
-        <div style="width:40px; height:2px; background:#771111; margin-bottom:1.5rem;"></div>
-        <p style="font-family:'Space Grotesk',sans-serif; font-size:1rem; line-height:1.8; color:rgba(236,242,224,0.65); margin-bottom:1.5rem;">
+        <div style="width:36px; height:1px; background:#771111; margin-bottom:1.75rem;"></div>
+        <p style="font-family:'Space Grotesk',sans-serif; font-size:0.95rem; line-height:1.85; color:rgba(236,242,224,0.6); margin-bottom:1.5rem;">
           {t(lang, 'about.text')}
         </p>
-        <p style="font-family:'Cormorant Garamond',serif; font-style:italic; font-size:1.1rem; color:rgba(236,242,224,0.5);">
+        <p style="font-family:'Space Grotesk',sans-serif; font-size:0.95rem; line-height:1.85; color:rgba(236,242,224,0.6); margin-bottom:2rem;">
+          Мы объединяем европейскую, турецкую и национальную узбекскую кухню — создавая уникальный гастрономический опыт в сердце Ташкента.
+        </p>
+        <p style="font-family:'Cormorant Garamond',serif; font-style:italic; font-size:1.05rem; color:rgba(236,242,224,0.35);">
           — Ресторан Malica, Ташкент
         </p>
       </div>
       <!-- Photo placeholder -->
-      <div style="position:relative; height:24rem; background:rgba(119,17,17,0.08); border:1px solid rgba(119,17,17,0.2); display:flex; align-items:center; justify-content:center;">
-        <p style="font-size:0.7rem; letter-spacing:0.2em; text-transform:uppercase; color:rgba(236,242,224,0.2);">Фото интерьера</p>
-        <div style="position:absolute; top:-4px; left:-4px; width:3rem; height:3rem; border-top:2px solid #771111; border-left:2px solid #771111;"></div>
-        <div style="position:absolute; bottom:-4px; right:-4px; width:3rem; height:3rem; border-bottom:2px solid #771111; border-right:2px solid #771111;"></div>
+      <div style="position:relative; height:26rem; background:rgba(119,17,17,0.06); border:1px solid rgba(119,17,17,0.15); display:flex; align-items:center; justify-content:center;">
+        <img src="/logo-watermark.png" alt="" style="width:70%; opacity:0.12; pointer-events:none;" />
+        <div style="position:absolute; top:-3px; left:-3px; width:2.5rem; height:2.5rem; border-top:1px solid #771111; border-left:1px solid #771111;"></div>
+        <div style="position:absolute; bottom:-3px; right:-3px; width:2.5rem; height:2.5rem; border-bottom:1px solid #771111; border-right:1px solid #771111;"></div>
       </div>
     </div>
   </section>
 
   <!-- ═══════════════ MENU ═══════════════ -->
-  <section id="menu" style="padding:8rem 1.5rem; background:#231828;">
+  <section id="menu" style="padding:9rem 1.5rem; background:#0D0D0D;">
     <div class="max-w-6xl mx-auto">
-      <div style="text-align:center; margin-bottom:4rem;">
-        <p style="font-size:0.65rem; letter-spacing:0.3em; text-transform:uppercase; color:rgba(119,17,17,0.8); margin-bottom:1rem;">
+      <div style="text-align:center; margin-bottom:3.5rem;">
+        <p style="font-family:'Space Grotesk',sans-serif; font-size:0.6rem; letter-spacing:0.3em; text-transform:uppercase; color:#771111; margin-bottom:1rem;">
           02 — {t(lang, 'nav.menu')}
         </p>
-        <h2 style="font-family:'Bebas Neue',sans-serif; font-size:clamp(2.5rem,6vw,4.5rem); letter-spacing:0.08em; color:#ECF2E0; line-height:1; margin-bottom:1rem;">
+        <h2 style="font-family:'Cormorant Garamond',serif; font-size:clamp(2.2rem,5vw,3.8rem); font-weight:300; color:#ECF2E0; margin-bottom:1rem; letter-spacing:0.02em;">
           {t(lang, 'menu.title')}
         </h2>
-        <div style="width:40px; height:2px; background:#771111; margin:0 auto;"></div>
+        <div style="width:36px; height:1px; background:#771111; margin:0 auto 2rem;"></div>
+
+        <!-- Tab switcher -->
+        <div style="display:inline-flex; border:1px solid rgba(119,17,17,0.35);">
+          <button id="tab-food" onclick="switchTab('food')"
+            style="padding:0.6rem 2rem; font-family:'Space Grotesk',sans-serif; font-size:0.65rem; letter-spacing:0.2em; text-transform:uppercase; border:none; cursor:pointer; transition:all 0.2s; background:#771111; color:#ECF2E0;">
+            Кухня
+          </button>
+          <button id="tab-bar" onclick="switchTab('bar')"
+            style="padding:0.6rem 2rem; font-family:'Space Grotesk',sans-serif; font-size:0.65rem; letter-spacing:0.2em; text-transform:uppercase; border:none; cursor:pointer; transition:all 0.2s; background:transparent; color:rgba(236,242,224,0.5);">
+            Бар
+          </button>
+        </div>
       </div>
 
-      <div class="grid md:grid-cols-2 gap-x-16 gap-y-10">
-        {menuCategories.map(cat => (
+      <!-- Food menu -->
+      <div id="menu-food" class="grid md:grid-cols-2 gap-x-16 gap-y-10">
+        {foodMenu.map(cat => (
           <div>
-            <div style="display:flex; align-items:center; gap:1rem; margin-bottom:1.25rem;">
-              <h3 style="font-family:'Bebas Neue',sans-serif; font-size:1.5rem; letter-spacing:0.1em; color:#ECF2E0;">
+            <div style="display:flex; align-items:center; gap:1rem; margin-bottom:1rem;">
+              <h3 style="font-family:'Cormorant Garamond',serif; font-size:1.5rem; font-weight:400; letter-spacing:0.04em; color:#ECF2E0;">
                 {cat.name}
               </h3>
               {cat.note && (
-                <span style="font-size:0.65rem; letter-spacing:0.1em; color:rgba(119,17,17,0.8); text-transform:uppercase; border:1px solid rgba(119,17,17,0.4); padding:0.15rem 0.5rem;">
+                <span style="font-family:'Space Grotesk',sans-serif; font-size:0.6rem; letter-spacing:0.1em; color:#771111; text-transform:uppercase; border:1px solid rgba(119,17,17,0.4); padding:0.15rem 0.5rem;">
                   {cat.note}
                 </span>
               )}
             </div>
-            <div style="border-top:1px solid rgba(119,17,17,0.25); padding-top:0.75rem;">
+            <div style="border-top:1px solid rgba(119,17,17,0.2); padding-top:0.75rem;">
               {cat.items.map(item => (
-                <div style="display:flex; justify-content:space-between; align-items:baseline; padding:0.5rem 0; border-bottom:1px solid rgba(236,242,224,0.05);">
-                  <span style="font-family:'Space Grotesk',sans-serif; font-size:0.875rem; color:rgba(236,242,224,0.75); flex:1; padding-right:1rem; line-height:1.4;">
+                <div style="display:flex; justify-content:space-between; align-items:baseline; padding:0.45rem 0; border-bottom:1px solid rgba(236,242,224,0.04);">
+                  <span style="font-family:'Space Grotesk',sans-serif; font-size:0.82rem; color:rgba(236,242,224,0.65); flex:1; padding-right:1rem; line-height:1.4;">
                     {item.name}
-                    {item.note && <span style="font-size:0.65rem; color:rgba(119,17,17,0.7); margin-left:0.5rem;">• {item.note}</span>}
+                    {item.note && <span style="font-size:0.6rem; color:#771111; margin-left:0.4rem; opacity:0.8;">• {item.note}</span>}
                   </span>
-                  <span style="font-family:'Space Grotesk',sans-serif; font-size:0.8rem; color:#ECF2E0; white-space:nowrap; font-weight:500;">
+                  <span style="font-family:'Space Grotesk',sans-serif; font-size:0.78rem; color:rgba(236,242,224,0.85); white-space:nowrap; font-weight:500;">
                     {item.price}
                   </span>
                 </div>
@@ -213,49 +424,76 @@ const menuCategories = [
         ))}
       </div>
 
-      <p style="text-align:center; margin-top:3rem; font-size:0.75rem; letter-spacing:0.1em; color:rgba(236,242,224,0.3);">
+      <!-- Bar menu -->
+      <div id="menu-bar" class="grid md:grid-cols-2 gap-x-16 gap-y-10" style="display:none;">
+        {barMenu.map(cat => (
+          <div>
+            <div style="display:flex; align-items:center; gap:1rem; margin-bottom:1rem;">
+              <h3 style="font-family:'Cormorant Garamond',serif; font-size:1.5rem; font-weight:400; letter-spacing:0.04em; color:#ECF2E0;">
+                {cat.name}
+              </h3>
+            </div>
+            <div style="border-top:1px solid rgba(119,17,17,0.2); padding-top:0.75rem;">
+              {cat.items.map(item => (
+                <div style="display:flex; justify-content:space-between; align-items:baseline; padding:0.45rem 0; border-bottom:1px solid rgba(236,242,224,0.04);">
+                  <span style="font-family:'Space Grotesk',sans-serif; font-size:0.82rem; color:rgba(236,242,224,0.65); flex:1; padding-right:1rem; line-height:1.4;">
+                    {item.name}
+                  </span>
+                  <span style="font-family:'Space Grotesk',sans-serif; font-size:0.78rem; color:rgba(236,242,224,0.85); white-space:nowrap; font-weight:500;">
+                    {item.price}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <p style="text-align:center; margin-top:3rem; font-family:'Space Grotesk',sans-serif; font-size:0.7rem; letter-spacing:0.1em; color:rgba(236,242,224,0.2);">
         Цены указаны в сумах. Полное меню доступно в ресторане.
       </p>
     </div>
   </section>
 
   <!-- ═══════════════ EVENTS ═══════════════ -->
-  <section id="events" style="padding:8rem 1.5rem; background:#1a1020;">
+  <section id="events" style="padding:9rem 1.5rem; background:#111111;">
     <div class="max-w-6xl mx-auto">
       <div style="text-align:center; margin-bottom:4rem;">
-        <p style="font-size:0.65rem; letter-spacing:0.3em; text-transform:uppercase; color:rgba(119,17,17,0.8); margin-bottom:1rem;">
+        <p style="font-family:'Space Grotesk',sans-serif; font-size:0.6rem; letter-spacing:0.3em; text-transform:uppercase; color:#771111; margin-bottom:1rem;">
           03 — {t(lang, 'nav.events')}
         </p>
-        <h2 style="font-family:'Bebas Neue',sans-serif; font-size:clamp(2.5rem,6vw,4.5rem); letter-spacing:0.08em; color:#ECF2E0; line-height:1; margin-bottom:1rem;">
+        <h2 style="font-family:'Cormorant Garamond',serif; font-size:clamp(2.2rem,5vw,3.8rem); font-weight:300; color:#ECF2E0; margin-bottom:1rem; letter-spacing:0.02em;">
           {t(lang, 'events.title')}
         </h2>
-        <div style="width:40px; height:2px; background:#771111; margin:0 auto 1.5rem;"></div>
-        <p style="font-family:'Cormorant Garamond',serif; font-style:italic; font-size:1.2rem; color:rgba(236,242,224,0.5);">
+        <div style="width:36px; height:1px; background:#771111; margin:0 auto 1.5rem;"></div>
+        <p style="font-family:'Cormorant Garamond',serif; font-style:italic; font-size:1.15rem; color:rgba(236,242,224,0.45);">
           {t(lang, 'events.subtitle')}
         </p>
       </div>
 
-      <div class="grid grid-cols-2 md:grid-cols-4 gap-px" style="background:rgba(119,17,17,0.2);">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-px" style="background:rgba(119,17,17,0.15);">
         {[
-          { icon: '🎂', ru: 'Дни рождения', sub: 'Birthday Party' },
-          { icon: '💍', ru: 'Свадьбы', sub: 'Wedding Banquet' },
-          { icon: '🏢', ru: 'Корпоративы', sub: 'Corporate Events' },
-          { icon: '🎉', ru: 'Торжества', sub: 'Celebrations' },
+          { label: 'Дни рождения', sub: 'Birthday Party', desc: 'Отметьте особый день в атмосфере уюта и праздника. Специальное оформление стола, торт и персональное меню.' },
+          { label: 'Корпоративы', sub: 'Corporate Events', desc: 'Деловые ужины, праздники компании, командные встречи. Вместимость до 120 гостей, бизнес-меню.' },
+          { label: 'Торжества', sub: 'Private Celebrations', desc: 'Юбилеи, семейные праздники, любые особые события. Полный банкетный сервис.' },
         ].map(ev => (
-          <div style="background:#1a1020; padding:3rem 1.5rem; text-align:center;">
-            <div style="font-size:2rem; margin-bottom:1rem;">{ev.icon}</div>
-            <h3 style="font-family:'Bebas Neue',sans-serif; font-size:1.4rem; letter-spacing:0.08em; color:#ECF2E0; margin-bottom:0.25rem;">
-              {ev.ru}
+          <div style="background:#111111; padding:3rem 2rem;">
+            <div style="width:28px; height:1px; background:#771111; margin-bottom:1.5rem;"></div>
+            <h3 style="font-family:'Cormorant Garamond',serif; font-size:1.65rem; font-weight:400; color:#ECF2E0; margin-bottom:0.35rem; letter-spacing:0.02em;">
+              {ev.label}
             </h3>
-            <p style="font-size:0.65rem; letter-spacing:0.15em; text-transform:uppercase; color:rgba(119,17,17,0.7);">
+            <p style="font-family:'Space Grotesk',sans-serif; font-size:0.6rem; letter-spacing:0.18em; text-transform:uppercase; color:#771111; margin-bottom:1.25rem;">
               {ev.sub}
+            </p>
+            <p style="font-family:'Space Grotesk',sans-serif; font-size:0.82rem; color:rgba(236,242,224,0.45); line-height:1.75;">
+              {ev.desc}
             </p>
           </div>
         ))}
       </div>
 
       <div style="text-align:center; margin-top:3rem;">
-        <a href="#contact" style="display:inline-block; padding:0.875rem 2.5rem; border:1px solid rgba(119,17,17,0.6); color:#ECF2E0; font-size:0.75rem; letter-spacing:0.2em; text-transform:uppercase; text-decoration:none; font-family:'Space Grotesk',sans-serif;">
+        <a href="#contact" style="display:inline-block; padding:0.875rem 2.5rem; border:1px solid rgba(119,17,17,0.5); color:#ECF2E0; font-family:'Space Grotesk',sans-serif; font-size:0.7rem; letter-spacing:0.22em; text-transform:uppercase; text-decoration:none;">
           {t(lang, 'events.cta')}
         </a>
       </div>
@@ -263,87 +501,91 @@ const menuCategories = [
   </section>
 
   <!-- ═══════════════ GALLERY ═══════════════ -->
-  <section id="gallery" style="padding:8rem 1.5rem; background:#231828;">
+  <section id="gallery" style="padding:9rem 1.5rem; background:#0D0D0D;">
     <div class="max-w-6xl mx-auto">
-      <div style="text-align:center; margin-bottom:4rem;">
-        <p style="font-size:0.65rem; letter-spacing:0.3em; text-transform:uppercase; color:rgba(119,17,17,0.8); margin-bottom:1rem;">
+      <div style="text-align:center; margin-bottom:3.5rem;">
+        <p style="font-family:'Space Grotesk',sans-serif; font-size:0.6rem; letter-spacing:0.3em; text-transform:uppercase; color:#771111; margin-bottom:1rem;">
           04 — {t(lang, 'nav.gallery')}
         </p>
-        <h2 style="font-family:'Bebas Neue',sans-serif; font-size:clamp(2.5rem,6vw,4.5rem); letter-spacing:0.08em; color:#ECF2E0; margin-bottom:1rem;">
+        <h2 style="font-family:'Cormorant Garamond',serif; font-size:clamp(2.2rem,5vw,3.8rem); font-weight:300; color:#ECF2E0; margin-bottom:1rem; letter-spacing:0.02em;">
           {t(lang, 'gallery.title')}
         </h2>
-        <div style="width:40px; height:2px; background:#771111; margin:0 auto 1rem;"></div>
-        <a href="https://www.instagram.com/malica_restaurant/" target="_blank" style="font-size:0.8rem; color:rgba(119,17,17,0.8); text-decoration:none; letter-spacing:0.1em;">
+        <div style="width:36px; height:1px; background:#771111; margin:0 auto 1rem;"></div>
+        <a href="https://www.instagram.com/malica_restaurant/" target="_blank" style="font-family:'Space Grotesk',sans-serif; font-size:0.75rem; color:rgba(119,17,17,0.8); text-decoration:none; letter-spacing:0.12em;">
           @malica_restaurant
         </a>
       </div>
-      <div class="grid grid-cols-2 md:grid-cols-3 gap-3">
+      <div class="grid grid-cols-2 md:grid-cols-3 gap-2">
         {Array.from({length: 6}).map((_, i) => (
-          <div style={`background:rgba(119,17,17,0.08); border:1px solid rgba(119,17,17,0.15); display:flex; align-items:center; justify-content:center; ${i === 0 ? 'grid-column:span 2; height:18rem;' : 'height:12rem;'}`}>
-            <p style="font-size:0.65rem; letter-spacing:0.2em; text-transform:uppercase; color:rgba(236,242,224,0.15);">Фото {i + 1}</p>
+          <div style={`position:relative; background:#161616; border:1px solid rgba(119,17,17,0.12); display:flex; align-items:center; justify-content:center; overflow:hidden; ${i === 0 ? 'grid-column:span 2; aspect-ratio:2/1;' : 'aspect-ratio:1/1;'}`}>
+            <img src="/logo-watermark.png" alt="" style="width:50%; opacity:0.07; pointer-events:none;" />
+            <p style="position:absolute; font-family:'Space Grotesk',sans-serif; font-size:0.6rem; letter-spacing:0.2em; text-transform:uppercase; color:rgba(236,242,224,0.12);">Фото {i + 1}</p>
           </div>
         ))}
       </div>
+      <p style="text-align:center; margin-top:2rem; font-family:'Space Grotesk',sans-serif; font-size:0.75rem; color:rgba(236,242,224,0.3); letter-spacing:0.05em;">
+        Больше фото в Instagram — <a href="https://www.instagram.com/malica_restaurant/" target="_blank" style="color:rgba(119,17,17,0.7); text-decoration:none;">@malica_restaurant</a>
+      </p>
     </div>
   </section>
 
   <!-- ═══════════════ CONTACT ═══════════════ -->
-  <section id="contact" style="padding:8rem 1.5rem; background:#1a1020;">
-    <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-16">
+  <section id="contact" style="padding:9rem 1.5rem; background:#111111;">
+    <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-20">
 
       <!-- Info -->
       <div>
-        <p style="font-size:0.65rem; letter-spacing:0.3em; text-transform:uppercase; color:rgba(119,17,17,0.8); margin-bottom:1rem;">
+        <p style="font-family:'Space Grotesk',sans-serif; font-size:0.6rem; letter-spacing:0.3em; text-transform:uppercase; color:#771111; margin-bottom:1.2rem;">
           05 — {t(lang, 'nav.contact')}
         </p>
-        <h2 style="font-family:'Bebas Neue',sans-serif; font-size:clamp(2.5rem,6vw,4rem); letter-spacing:0.08em; color:#ECF2E0; margin-bottom:2rem;">
+        <h2 style="font-family:'Cormorant Garamond',serif; font-size:clamp(2.2rem,5vw,3.5rem); font-weight:300; color:#ECF2E0; margin-bottom:2.5rem; letter-spacing:0.02em;">
           {t(lang, 'contact.title')}
         </h2>
 
-        <div style="display:flex; flex-direction:column; gap:1.5rem;">
+        <div style="display:flex; flex-direction:column; gap:2rem;">
           <div>
-            <p style="font-size:0.6rem; letter-spacing:0.2em; text-transform:uppercase; color:rgba(119,17,17,0.7); margin-bottom:0.25rem;">Адрес</p>
-            <p style="color:rgba(236,242,224,0.75);">Ташкент, Узбекистан</p>
+            <p style="font-family:'Space Grotesk',sans-serif; font-size:0.58rem; letter-spacing:0.22em; text-transform:uppercase; color:rgba(119,17,17,0.7); margin-bottom:0.4rem;">Адрес</p>
+            <p style="font-family:'Space Grotesk',sans-serif; font-size:0.9rem; color:rgba(236,242,224,0.65);">Ташкент, Узбекистан</p>
           </div>
           <div>
-            <p style="font-size:0.6rem; letter-spacing:0.2em; text-transform:uppercase; color:rgba(119,17,17,0.7); margin-bottom:0.25rem;">Режим работы</p>
-            <p style="color:rgba(236,242,224,0.75);">Ежедневно, 12:00 — 23:00</p>
+            <p style="font-family:'Space Grotesk',sans-serif; font-size:0.58rem; letter-spacing:0.22em; text-transform:uppercase; color:rgba(119,17,17,0.7); margin-bottom:0.4rem;">Режим работы</p>
+            <p style="font-family:'Space Grotesk',sans-serif; font-size:0.9rem; color:rgba(236,242,224,0.65);">Ежедневно, 12:00 — 23:00</p>
           </div>
           <div>
-            <p style="font-size:0.6rem; letter-spacing:0.2em; text-transform:uppercase; color:rgba(119,17,17,0.7); margin-bottom:0.25rem;">Email</p>
-            <a href="mailto:info@malica.uz" style="color:rgba(236,242,224,0.75); text-decoration:none;">info@malica.uz</a>
+            <p style="font-family:'Space Grotesk',sans-serif; font-size:0.58rem; letter-spacing:0.22em; text-transform:uppercase; color:rgba(119,17,17,0.7); margin-bottom:0.4rem;">Email</p>
+            <a href="mailto:info@malica.uz" style="font-family:'Space Grotesk',sans-serif; font-size:0.9rem; color:rgba(236,242,224,0.65); text-decoration:none;">info@malica.uz</a>
           </div>
           <div>
-            <p style="font-size:0.6rem; letter-spacing:0.2em; text-transform:uppercase; color:rgba(119,17,17,0.7); margin-bottom:0.25rem;">Instagram</p>
-            <a href="https://www.instagram.com/malica_restaurant/" target="_blank" style="color:rgba(236,242,224,0.75); text-decoration:none;">@malica_restaurant</a>
+            <p style="font-family:'Space Grotesk',sans-serif; font-size:0.58rem; letter-spacing:0.22em; text-transform:uppercase; color:rgba(119,17,17,0.7); margin-bottom:0.4rem;">Instagram</p>
+            <a href="https://www.instagram.com/malica_restaurant/" target="_blank" style="font-family:'Space Grotesk',sans-serif; font-size:0.9rem; color:rgba(236,242,224,0.65); text-decoration:none;">@malica_restaurant</a>
           </div>
         </div>
       </div>
 
       <!-- Booking form -->
       <div>
-        <h3 style="font-family:'Bebas Neue',sans-serif; font-size:2rem; letter-spacing:0.08em; color:#ECF2E0; margin-bottom:1.5rem;">
+        <h3 style="font-family:'Cormorant Garamond',serif; font-size:2rem; font-weight:300; color:#ECF2E0; margin-bottom:2rem; letter-spacing:0.02em;">
           {t(lang, 'contact.book_title')}
         </h3>
-        <form action="https://formsubmit.co/info@malica.uz" method="POST" style="display:flex; flex-direction:column; gap:1rem;">
+        <form action="https://formsubmit.co/info@malica.uz" method="POST" style="display:flex; flex-direction:column; gap:0.875rem;">
           <input type="hidden" name="_subject" value="Новое бронирование — Malica" />
           <input type="hidden" name="_captcha" value="false" />
           <input type="hidden" name="_next" value="https://malica.uz?booked=1" />
 
           <input type="text" name="name" placeholder={t(lang, 'contact.name')} required
-            style="background:rgba(236,242,224,0.05); border:1px solid rgba(119,17,17,0.3); padding:0.875rem 1rem; color:#ECF2E0; font-family:'Space Grotesk',sans-serif; font-size:0.875rem; outline:none; width:100%;" />
+            style="background:rgba(236,242,224,0.04); border:1px solid rgba(119,17,17,0.25); border-bottom:1px solid rgba(119,17,17,0.5); padding:0.875rem 1rem; color:#ECF2E0; font-family:'Space Grotesk',sans-serif; font-size:0.85rem; outline:none; width:100%;" />
           <input type="tel" name="phone" placeholder={t(lang, 'contact.phone')} required
-            style="background:rgba(236,242,224,0.05); border:1px solid rgba(119,17,17,0.3); padding:0.875rem 1rem; color:#ECF2E0; font-family:'Space Grotesk',sans-serif; font-size:0.875rem; outline:none; width:100%;" />
-          <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem;">
+            style="background:rgba(236,242,224,0.04); border:1px solid rgba(119,17,17,0.25); border-bottom:1px solid rgba(119,17,17,0.5); padding:0.875rem 1rem; color:#ECF2E0; font-family:'Space Grotesk',sans-serif; font-size:0.85rem; outline:none; width:100%;" />
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.875rem;">
             <input type="number" name="guests" min="1" max="300" placeholder={t(lang, 'contact.guests')}
-              style="background:rgba(236,242,224,0.05); border:1px solid rgba(119,17,17,0.3); padding:0.875rem 1rem; color:#ECF2E0; font-family:'Space Grotesk',sans-serif; font-size:0.875rem; outline:none; width:100%;" />
+              style="background:rgba(236,242,224,0.04); border:1px solid rgba(119,17,17,0.25); border-bottom:1px solid rgba(119,17,17,0.5); padding:0.875rem 1rem; color:#ECF2E0; font-family:'Space Grotesk',sans-serif; font-size:0.85rem; outline:none; width:100%;" />
             <input type="date" name="date"
-              style="background:rgba(236,242,224,0.05); border:1px solid rgba(119,17,17,0.3); padding:0.875rem 1rem; color:rgba(236,242,224,0.5); font-family:'Space Grotesk',sans-serif; font-size:0.875rem; outline:none; width:100%; color-scheme:dark;" />
+              style="background:rgba(236,242,224,0.04); border:1px solid rgba(119,17,17,0.25); border-bottom:1px solid rgba(119,17,17,0.5); padding:0.875rem 1rem; color:rgba(236,242,224,0.5); font-family:'Space Grotesk',sans-serif; font-size:0.85rem; outline:none; width:100%; color-scheme:dark;" />
           </div>
           <textarea name="comment" placeholder="Пожелания (необязательно)" rows="3"
-            style="background:rgba(236,242,224,0.05); border:1px solid rgba(119,17,17,0.3); padding:0.875rem 1rem; color:#ECF2E0; font-family:'Space Grotesk',sans-serif; font-size:0.875rem; outline:none; resize:vertical; width:100%;"></textarea>
+            style="background:rgba(236,242,224,0.04); border:1px solid rgba(119,17,17,0.25); border-bottom:1px solid rgba(119,17,17,0.5); padding:0.875rem 1rem; color:#ECF2E0; font-family:'Space Grotesk',sans-serif; font-size:0.85rem; outline:none; resize:vertical; width:100%;"></textarea>
           <button type="submit"
-            style="background:#771111; color:#ECF2E0; padding:0.875rem; font-family:'Space Grotesk',sans-serif; font-size:0.75rem; letter-spacing:0.2em; text-transform:uppercase; font-weight:500; border:none; cursor:pointer; width:100%;">
+            style="background:#771111; color:#ECF2E0; padding:0.9rem; font-family:'Space Grotesk',sans-serif; font-size:0.7rem; letter-spacing:0.22em; text-transform:uppercase; font-weight:500; border:none; cursor:pointer; width:100%; margin-top:0.25rem;">
             {t(lang, 'contact.send')}
           </button>
         </form>
@@ -352,3 +594,27 @@ const menuCategories = [
   </section>
 
 </Layout>
+
+<script is:inline>
+function switchTab(tab) {
+  const food = document.getElementById('menu-food');
+  const bar = document.getElementById('menu-bar');
+  const btnFood = document.getElementById('tab-food');
+  const btnBar = document.getElementById('tab-bar');
+  if (tab === 'food') {
+    food.style.display = 'grid';
+    bar.style.display = 'none';
+    btnFood.style.background = '#771111';
+    btnFood.style.color = '#ECF2E0';
+    btnBar.style.background = 'transparent';
+    btnBar.style.color = 'rgba(236,242,224,0.5)';
+  } else {
+    food.style.display = 'none';
+    bar.style.display = 'grid';
+    btnBar.style.background = '#771111';
+    btnBar.style.color = '#ECF2E0';
+    btnFood.style.background = 'transparent';
+    btnFood.style.color = 'rgba(236,242,224,0.5)';
+  }
+}
+</script>
